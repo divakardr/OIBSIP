@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="NEXCALC - A modern calculator with arithmetic operations, percentage and calculation history.">
+    <meta name="author" content="Divakar DR">
+    <meta name="theme-color" content="#080d1c">
+
+    <title>NEXCALC | Smart Calculator</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+    <header class="header">
+        <a href="#" class="brand">
+            <span class="brand-icon">✦</span>
+            NEX<span>CALC</span>
+        </a>
+
+        <div class="header-label">
+            SMART CALCULATOR
+        </div>
+    </header>
+
+    <main class="main-container">
+
+        <section class="intro">
+            <span class="eyebrow">PRECISION MEETS SIMPLICITY</span>
+            <h1>Calculate <span>Anything.</span></h1>
+            <p>A smarter way to solve your everyday calculations.</p>
+        </section>
+
+        <section class="calculator-layout">
+
+            <div class="calculator">
+
+                <div class="calculator-top">
+                    <div>
+                        <span class="status-dot"></span>
+                        <span class="calculator-label">NEXCALC ENGINE</span>
+                    </div>
+
+                    <button class="icon-button" id="historyToggle"
+                            aria-label="Show calculation history" title="History">
+                        ◷
+                    </button>
+                </div>
+
+                <div class="display">
+                    <div class="expression" id="expression"
+                         aria-label="Current expression">0</div>
+
+                    <div class="result" id="result"
+                         aria-live="polite">0</div>
+                </div>
+
+                <div class="keypad" id="keypad">
+
+                    <button class="key utility" data-action="clear">AC</button>
+                    <button class="key utility" data-action="delete">DEL</button>
+                    <button class="key utility" data-value="%">%</button>
+                    <button class="key operator" data-value="/">÷</button>
+
+                    <button class="key number" data-value="7">7</button>
+                    <button class="key number" data-value="8">8</button>
+                    <button class="key number" data-value="9">9</button>
+                    <button class="key operator" data-value="*">×</button>
+
+                    <button class="key number" data-value="4">4</button>
+                    <button class="key number" data-value="5">5</button>
+                    <button class="key number" data-value="6">6</button>
+                    <button class="key operator" data-value="-">−</button>
+
+                    <button class="key number" data-value="1">1</button>
+                    <button class="key number" data-value="2">2</button>
+                    <button class="key number" data-value="3">3</button>
+                    <button class="key operator" data-value="+">+</button>
+
+                    <button class="key utility" data-action="sign">±</button>
+                    <button class="key number" data-value="0">0</button>
+                    <button class="key number" data-value=".">.</button>
+                    <button class="key equals" data-action="calculate">=</button>
+
+                </div>
+
+                <div class="calculator-footer">
+                    <span>⌨ Keyboard supported</span>
+                    <span>Made for accuracy</span>
+                </div>
+
+            </div>
+
+            <aside class="history-panel" id="historyPanel">
+
+                <div class="history-heading">
+                    <div>
+                        <span class="eyebrow">YOUR ACTIVITY</span>
+                        <h2>History</h2>
+                    </div>
+
+                    <button class="clear-history" id="clearHistory">
+                        Clear
+                    </button>
+                </div>
+
+                <div class="history-list" id="historyList">
+                    <div class="empty-history">
+                        <span>◷</span>
+                        <p>No calculations yet.</p>
+                        <small>Your results will appear here.</small>
+                    </div>
+                </div>
+
+            </aside>
+
+        </section>
+
+        <section class="features">
+
+            <div class="feature">
+                <span>⚡</span>
+                <h3>Fast Results</h3>
+                <p>Perform calculations instantly.</p>
+            </div>
+
+            <div class="feature">
+                <span>⌨</span>
+                <h3>Keyboard Support</h3>
+                <p>Calculate using your keyboard.</p>
+            </div>
+
+            <div class="feature">
+                <span>◷</span>
+                <h3>Calculation History</h3>
+                <p>Review your previous calculations.</p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <h3>NEXCALC</h3>
+        <p>Designed & Developed by Divakar DR</p>
+        <p class="copyright">© 2026 NEXCALC. All Rights Reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
