@@ -1,0 +1,295 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="TaskFlow - A modern task management application to organize daily tasks.">
+
+    <title>TaskFlow | Smart To-Do Manager</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="background-glow glow-one"></div>
+    <div class="background-glow glow-two"></div>
+
+    <div class="app-container">
+
+        <!-- HEADER -->
+        <header class="app-header">
+
+            <div class="brand">
+                <div class="brand-icon">✓</div>
+
+                <div>
+                    <h1>TaskFlow<span>.</span></h1>
+                    <p>YOUR PERSONAL PRODUCTIVITY SPACE</p>
+                </div>
+            </div>
+
+            <div class="header-date">
+                <span class="date-icon">◷</span>
+                <span id="currentDate">Loading date...</span>
+            </div>
+
+        </header>
+
+
+        <!-- WELCOME SECTION -->
+        <section class="welcome-section">
+
+            <div>
+                <p class="welcome-label">WELCOME TO TASKFLOW</p>
+
+                <h2>Make today <span>count.</span></h2>
+
+                <p class="welcome-description">
+                    Organize your thoughts, manage your tasks,
+                    and make progress every day.
+                </p>
+            </div>
+
+            <div class="productivity-card">
+                <div class="productivity-icon">✦</div>
+
+                <div>
+                    <p>YOUR PROGRESS</p>
+                    <h3 id="progressText">0% Completed</h3>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+        <section class="stats-container">
+
+            <div class="stat-card">
+                <div class="stat-icon total-icon">▤</div>
+
+                <div>
+                    <p>Total Tasks</p>
+                    <h3 id="totalCount">0</h3>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon pending-icon">◷</div>
+
+                <div>
+                    <p>Pending Tasks</p>
+                    <h3 id="pendingStat">0</h3>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon completed-icon">✓</div>
+
+                <div>
+                    <p>Completed Tasks</p>
+                    <h3 id="completedStat">0</h3>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- ADD TASK -->
+        <section class="add-task-section">
+
+            <div class="section-title">
+                <div>
+                    <h2>Create a Task</h2>
+                    <p>What's on your mind today?</p>
+                </div>
+
+                <span class="add-symbol">✚</span>
+            </div>
+
+            <form id="taskForm">
+
+                <div class="input-wrapper">
+
+                    <span class="input-icon">✎</span>
+
+                    <input
+                        type="text"
+                        id="taskInput"
+                        placeholder="Enter your task here..."
+                        maxlength="150"
+                        autocomplete="off"
+                        required
+                    >
+
+                    <button type="submit" id="addTaskBtn">
+                        <span>+</span> Add Task
+                    </button>
+
+                </div>
+
+                <p id="inputError" class="input-error" aria-live="polite"></p>
+
+            </form>
+
+        </section>
+
+
+        <!-- TASK LISTS -->
+        <main class="task-sections">
+
+            <!-- PENDING TASKS -->
+            <section class="task-list-section">
+
+                <div class="list-heading">
+
+                    <div class="list-title">
+                        <span class="heading-dot pending-dot"></span>
+
+                        <div>
+                            <h2>Pending Tasks</h2>
+                            <p>Things you still need to do</p>
+                        </div>
+                    </div>
+
+                    <span class="task-count" id="pendingCount">
+                        0 pending
+                    </span>
+
+                </div>
+
+                <div id="pendingTasks" class="task-list">
+
+                    <div class="empty-state">
+                        <div class="empty-icon">✦</div>
+
+                        <h3>All caught up!</h3>
+
+                        <p>
+                            No pending tasks. Add something
+                            you'd like to accomplish.
+                        </p>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- COMPLETED TASKS -->
+            <section class="task-list-section completed-section">
+
+                <div class="list-heading">
+
+                    <div class="list-title">
+                        <span class="heading-dot completed-dot"></span>
+
+                        <div>
+                            <h2>Completed Tasks</h2>
+                            <p>Look at what you've achieved</p>
+                        </div>
+                    </div>
+
+                    <span class="task-count completed-count" id="completedCount">
+                        0 completed
+                    </span>
+
+                </div>
+
+                <div id="completedTasks" class="task-list">
+
+                    <div class="empty-state">
+                        <div class="empty-icon">✓</div>
+
+                        <h3>Nothing completed yet</h3>
+
+                        <p>
+                            Your achievements will appear here.
+                        </p>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+
+        <!-- FOOTER -->
+        <footer class="app-footer">
+
+            <div class="footer-brand">
+                <span>TaskFlow.</span>
+                <p>Small steps. Big achievements.</p>
+            </div>
+
+            <div class="footer-credit">
+                <p>Designed & Developed by <strong>Divakar DR</strong></p>
+                <p>© 2026 TaskFlow. All Rights Reserved.</p>
+            </div>
+
+        </footer>
+
+    </div>
+
+
+    <!-- EDIT MODAL -->
+    <div class="modal-overlay" id="editModal">
+
+        <div class="edit-modal">
+
+            <div class="modal-header">
+                <div>
+                    <h2>Edit Task</h2>
+                    <p>Update your task description.</p>
+                </div>
+
+                <button class="modal-close" id="closeModal" type="button">
+                    ×
+                </button>
+            </div>
+
+            <form id="editForm">
+
+                <input
+                    type="text"
+                    id="editTaskInput"
+                    maxlength="150"
+                    required
+                >
+
+                <div class="modal-actions">
+
+                    <button type="button" id="cancelEdit" class="cancel-btn">
+                        Cancel
+                    </button>
+
+                    <button type="submit" class="save-btn">
+                        Save Changes
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- TOAST MESSAGE -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
