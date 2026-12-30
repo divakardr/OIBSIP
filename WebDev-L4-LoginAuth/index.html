@@ -1,0 +1,188 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SecureAuth login and registration system">
+    <title>SecureAuth | Login System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="background-glow glow-one"></div>
+    <div class="background-glow glow-two"></div>
+
+    <main class="app-container">
+
+        <!-- Authentication Section -->
+        <section id="authSection" class="auth-card">
+
+            <div class="brand">
+                <div class="brand-icon">S</div>
+                <h1>Secure<span>Auth</span></h1>
+            </div>
+
+            <p class="subtitle">Your secure space starts here.</p>
+
+            <!-- Login Form -->
+            <form id="loginForm" class="auth-form">
+                <h2>Welcome Back!</h2>
+                <p class="form-description">Login to continue to your account.</p>
+
+                <div class="input-group">
+                    <label for="loginEmail">Email Address</label>
+                    <input
+                        type="email"
+                        id="loginEmail"
+                        placeholder="Enter your email"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+
+                <div class="input-group">
+                    <label for="loginPassword">Password</label>
+                    <input
+                        type="password"
+                        id="loginPassword"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                    >
+                </div>
+
+                <p id="loginMessage" class="message" aria-live="polite"></p>
+
+                <button type="submit" class="primary-btn">Login</button>
+
+                <p class="switch-text">
+                    Don't have an account?
+                    <button type="button" class="text-btn" id="showRegister">
+                        Create Account
+                    </button>
+                </p>
+            </form>
+
+            <!-- Registration Form -->
+            <form id="registerForm" class="auth-form hidden">
+                <h2>Create Account</h2>
+                <p class="form-description">Register to get started.</p>
+
+                <div class="input-group">
+                    <label for="registerName">Full Name</label>
+                    <input
+                        type="text"
+                        id="registerName"
+                        placeholder="Enter your full name"
+                        autocomplete="name"
+                        required
+                    >
+                </div>
+
+                <div class="input-group">
+                    <label for="registerEmail">Email Address</label>
+                    <input
+                        type="email"
+                        id="registerEmail"
+                        placeholder="Enter your email"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+
+                <div class="input-group">
+                    <label for="registerPassword">Password</label>
+                    <input
+                        type="password"
+                        id="registerPassword"
+                        placeholder="Minimum 8 characters"
+                        autocomplete="new-password"
+                        required
+                    >
+                    <small class="hint">
+                        At least 8 characters and one number.
+                    </small>
+                </div>
+
+                <div class="input-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        placeholder="Re-enter your password"
+                        autocomplete="new-password"
+                        required
+                    >
+                </div>
+
+                <p id="registerMessage" class="message" aria-live="polite"></p>
+
+                <button type="submit" class="primary-btn">
+                    Create Account
+                </button>
+
+                <p class="switch-text">
+                    Already have an account?
+                    <button type="button" class="text-btn" id="showLogin">
+                        Login
+                    </button>
+                </p>
+            </form>
+
+            <p class="security-note">
+                <span>●</span> Demo authentication system
+            </p>
+        </section>
+
+        <!-- Protected Dashboard -->
+        <section id="dashboardSection" class="dashboard hidden">
+
+            <header class="dashboard-header">
+                <div class="brand">
+                    <div class="brand-icon">S</div>
+                    <h1>Secure<span>Auth</span></h1>
+                </div>
+
+                <button id="logoutBtn" class="logout-btn">
+                    Logout ↗
+                </button>
+            </header>
+
+            <div class="welcome-card">
+                <div class="welcome-icon">✓</div>
+                <p class="dashboard-label">AUTHENTICATION SUCCESSFUL</p>
+                <h2>Welcome, <span id="userName">User</span>!</h2>
+                <p>You have successfully logged in to your dashboard.</p>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="info-card">
+                    <div class="info-icon">👤</div>
+                    <h3>Account</h3>
+                    <p id="dashboardName">User</p>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon">✉️</div>
+                    <h3>Email Address</h3>
+                    <p id="dashboardEmail">user@example.com</p>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon">🔐</div>
+                    <h3>Account Status</h3>
+                    <p class="active-status">Active</p>
+                </div>
+            </div>
+
+            <p class="dashboard-footer">
+                SecureAuth Demo Dashboard | Designed by Divakar DR
+            </p>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
